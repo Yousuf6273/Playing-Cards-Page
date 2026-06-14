@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playing Cards</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #0f4c2a;
+      background-image:
+        radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.04) 0%, transparent 60%),
+        repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(0,0,0,0.04) 40px, rgba(0,0,0,0.04) 80px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 24px;
+      font-family: 'Georgia', 'Times New Roman', serif;
+    }
+
+    h1 {
+      color: #f0e6c8;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      margin-bottom: 40px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+      text-transform: uppercase;
+    }
+
+    /* ── Tests 8–11: #playing-cards flexbox ── */
+    #playing-cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    /* ── Tests 3, 12–13: .card size + flexbox ── */
+    .card {
+      width: 100px;
+      height: 150px;
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 8px;
+      border-radius: 10px;
+      background: #fffdf5;
+      box-shadow:
+        0 4px 16px rgba(0,0,0,0.4),
+        0 1px 3px rgba(0,0,0,0.3),
+        inset 0 0 0 1px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+      position: relative;
+      user-select: none;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) rotate(-1deg);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.5), 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    /* suit colours */
+    .card.red  { color: #c0392b; }
+    .card.black { color: #1a1a2e; }
+
+    /* corner pips — shared left/right styles */
+    .left, .right {
+      font-size: 0.75rem;
+      font-weight: bold;
+      line-height: 1.2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+    }
+
+    /* ── Tests 14: .left ── */
+    .left  { align-self: flex-start; }
+
+    /* ── Tests 15, 17, 18: .middle ── */
+    .middle {
+      align-self: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 1.5rem;
+    }
+
+    /* ── Test 16: .right ── */
+    .right {
+      align-self: flex-end;
+      transform: rotate(180deg);
+    }
+
+    .rank { font-size: 0.8rem; font-weight: 700; }
+    .suit { font-size: 0.65rem; }
+
+    .middle .pip { line-height: 1; }
+    .middle .face-rank {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>&#9824; Card Table &#9830;</h1>
+
+  <main id="playing-cards">
+
+    <!-- Ace of Spades -->
+    <div class="card black">
+      <div class="left"><span class="rank">A</span><span class="suit">♠</span></div>
+      <div class="middle"><span class="pip">♠</span></div>
+      <div class="right"><span class="rank">A</span><span class="suit">♠</span></div>
+    </div>
+
+    <!-- King of Hearts -->
+    <div class="card red">
+      <div class="left"><span class="rank">K</span><span class="suit">♥</span></div>
+      <div class="middle"><span class="face-rank">K</span></div>
+      <div class="right"><span class="rank">K</span><span class="suit">♥</span></div>
+    </div>
+
+    <!-- Queen of Diamonds -->
+    <div class="card red">
+      <div class="left"><span class="rank">Q</span><span class="suit">♦</span></div>
+      <div class="middle"><span class="face-rank">Q</span></div>
+      <div class="right"><span class="rank">Q</span><span class="suit">♦</span></div>
+    </div>
+
+    <!-- Jack of Clubs -->
+    <div class="card black">
+      <div class="left"><span class="rank">J</span><span class="suit">♣</span></div>
+      <div class="middle"><span class="face-rank">J</span></div>
+      <div class="right"><span class="rank">J</span><span class="suit">♣</span></div>
+    </div>
+
+    <!-- 10 of Hearts -->
+    <div class="card red">
+      <div class="left"><span class="rank">10</span><span class="suit">♥</span></div>
+      <div class="middle">
+        <span class="pip">♥ ♥ ♥</span>
+        <span class="pip">♥ ♥ ♥</span>
+        <span class="pip">♥ ♥ ♥</span>
+      </div>
+      <div class="right"><span class="rank">10</span><span class="suit">♥</span></div>
+    </div>
+
+    <!-- 7 of Clubs -->
+    <div class="card black">
+      <div class="left"><span class="rank">7</span><span class="suit">♣</span></div>
+      <div class="middle">
+        <span class="pip">♣ ♣ ♣</span>
+        <span class="pip">♣</span>
+        <span class="pip">♣ ♣ ♣</span>
+      </div>
+      <div class="right"><span class="rank">7</span><span class="suit">♣</span></div>
+    </div>
+
+    <!-- 2 of Diamonds -->
+    <div class="card red">
+      <div class="left"><span class="rank">2</span><span class="suit">♦</span></div>
+      <div class="middle">
+        <span class="pip">♦</span>
+        <span class="pip">♦</span>
+      </div>
+      <div class="right"><span class="rank">2</span><span class="suit">♦</span></div>
+    </div>
+
+    <!-- 5 of Spades -->
+    <div class="card black">
+      <div class="left"><span class="rank">5</span><span class="suit">♠</span></div>
+      <div class="middle">
+        <span class="pip">♠ ♠</span>
+        <span class="pip">♠</span>
+        <span class="pip">♠ ♠</span>
+      </div>
+      <div class="right"><span class="rank">5</span><span class="suit">♠</span></div>
+    </div>
+
+  </main>
+
+</body>
+</html>
